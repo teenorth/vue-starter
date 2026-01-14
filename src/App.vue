@@ -1,7 +1,18 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { onMounted } from 'vue';
+import { useAppStore } from './stores/app';
+
+const appStore = useAppStore();
+
+onMounted(() => {
+  appStore.init();
+});
+</script>
 
 <template>
-  <main class="text-blue-500 h-dvh w-dvw flex justify-center items-center font-bold">App</main>
+  <template v-if="appStore.initialised">
+    <RouterView />
+  </template>
 </template>
 
 <style scoped></style>
