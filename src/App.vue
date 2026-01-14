@@ -10,9 +10,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <template v-if="appStore.initialised">
-    <RouterView />
-  </template>
+  <RouterView />
 </template>
 
 <style scoped></style>
