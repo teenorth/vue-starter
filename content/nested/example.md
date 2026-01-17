@@ -1,1 +1,5 @@
-# Nested Example
+---
+title: Nested Example
+---
+
+# {{title}}

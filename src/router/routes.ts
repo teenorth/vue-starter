@@ -6,23 +6,76 @@ const files = import.meta.glob<MarkdownModule>('../../content/**/*.{md,vue,json}
   eager: true,
 });
 
+export interface MenuRoute {
+  title: string;
+  path: string;
+  order?: number;
+  children: MenuRoutes;
+}
+
+export type MenuRoutes = Record<string, MenuRoute>;
+
+const normalizePath = (path: string) => {
+  const index = path.indexOf('content/');
+  if (index === -1) return path;
+  return path
+    .slice(index + 'content/'.length)
+    .replace('.md', '')
+    .replace('index', '');
+};
+
+const buildMenuRoutes = (files: Record<string, MarkdownModule>) => {
+  const menuRoutes: MenuRoutes = {};
+
+  Object.entries(files).forEach(([path, file]) => {
+    const parts = normalizePath(path).split('/').filter(Boolean);
+
+    if (!parts.length) {
+      menuRoutes['/'] = {
+        title: file.frontmatter.title,
+        order: file.frontmatter.order,
+        path: '/',
+        children: {},
+      };
+      return;
+    }
+
+    let current = menuRoutes;
+
+    parts.forEach((part, i) => {
+      if (!current[part]) {
+        current[part] = {
+          title: file.frontmatter.title,
+          order: file.frontmatter.order,
+          path: '/' + parts.slice(0, i + 1).join('/'),
+          children: {},
+        };
+      }
+      current = current[part].children;
+    });
+  });
+
+  return menuRoutes;
+};
+
 const buildContentRoutes = (files: Record<string, MarkdownModule>): RouteRecordRaw[] => {
   const routes: RouteRecordRaw[] = [];
-
-  const stripToContent = (path: string) => {
-    const index = path.indexOf('content');
-    if (index === -1) return path;
-    return path.slice(index + 'content'.length);
-  };
+  const menu = buildMenuRoutes(files);
 
   Object.entries(files).forEach(([contentPath, module]) => {
-    const path = stripToContent(contentPath).replace('.md', '');
+    const path = normalizePath(contentPath);
+
+    const title = module.frontmatter?.title;
+    if (!title) {
+      throw new Error(`buildContentRoutes: missing frontmatter title (${path})`);
+    }
 
     routes.push({
-      path: path,
+      path: `/${path}`,
       component: () => import('@/pages/MarkdownPage.vue'),
       meta: {
         markdown: module.default,
+        menu,
       },
     });
   });
@@ -31,6 +84,6 @@ const buildContentRoutes = (files: Record<string, MarkdownModule>): RouteRecordR
 };
 
 export const routes: RouteRecordRaw[] = [
-  { path: '/', name: routeNames.home, component: () => import('@/pages/HomePage.vue') },
+  // { path: '/', name: routeNames.home, component: () => import('@/phomeages/HomePage.vue') },
   ...buildContentRoutes(files),
 ];

@@ -1,8 +1,8 @@
 ---
-example: test
+title: About
 ---
 
-# About
+# {{title}}
 
 This is my about page.
 

@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './prism.css';
 
 @custom-variant dark (&: is(.dark *));
 
@@ -46,8 +47,8 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #1b263b;
-  --foreground: #f0f0ec;
+  --background: #f0f0ec;
+  --foreground: oklch(0.21 0.006 285.885);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
@@ -58,7 +59,7 @@
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: #acb7c3;
+  --accent: #2f6f6a;
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0.004 286.32);
@@ -138,39 +139,47 @@
     @apply text-foreground font-sans;
   }
 
-  h1 {
-    @apply text-4xl font-sans font-bold tracking-tight mb-4;
+  .markdown-body h1 {
+    @apply text-4xl font-sans font-bold tracking-tight mb-4 mt-6;
   }
 
-  h2 {
+  .markdown-body h2 {
     @apply text-3xl font-sans font-bold tracking-tight mb-4;
   }
 
-  h3 {
+  .markdown-body h3 {
     @apply text-2xl font-sans font-bold tracking-tight mb-4;
   }
 
-  h4 {
+  .markdown-body h4 {
     @apply text-xl font-sans font-bold tracking-tight mb-4;
   }
 
-  p {
+  .markdown-body p {
     @apply font-sans mb-4;
   }
 
-  hr {
-    @apply my-8;
+  .markdown-body hr {
+    @apply border-foreground my-8;
   }
 
-  img {
+  .markdown-body img {
     @apply rounded-lg;
   }
 
-  a {
+  .markdown-body a {
     @apply underline underline-offset-[0.1rem] decoration-2 text-accent;
   }
 
-  pre {
+  .markdown-body pre {
     @apply bg-code-background text-code-foreground p-4 mb-4 rounded-lg;
+  }
+
+  .markdown-body .header-anchor {
+    @apply hidden no-underline;
+  }
+
+  .markdown-body :is(h1, h2, h3, h4, h5, h6):hover .header-anchor {
+    @apply inline;
   }
 }

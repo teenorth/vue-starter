@@ -6,7 +6,7 @@ const route = useRoute();
 </script>
 
 <template>
-  <MarkdownTemplate :markdown="route.meta.markdown"></MarkdownTemplate>
+  <MarkdownTemplate :markdown="route.meta.markdown" :menu="route.meta.menu"></MarkdownTemplate>
 </template>
 
 <style></style>

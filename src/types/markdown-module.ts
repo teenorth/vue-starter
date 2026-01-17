@@ -1,7 +1,7 @@
 import type { DefineComponent } from 'vue';
 
 export interface MarkdownModule extends DefineComponent {
-  frontmatter?: {
+  frontmatter: {
     title: string;
     description?: string;
     order?: number;

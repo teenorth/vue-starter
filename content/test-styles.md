@@ -1,8 +1,12 @@
-# Test Styles Document
+---
+title: Test Styles Document
+---
+
+# {{title}}
 
 This document will test the styles that are being applied to the markdown content.
 
-# Header 1 {#custom-id}
+# Header 1
 
 ## Header 2
 
