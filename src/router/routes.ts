@@ -92,5 +92,10 @@ const buildContentRoutes = (files: Record<string, MarkdownModule>): RouteRecordR
 
 export const routes: RouteRecordRaw[] = [
   // { path: '/', name: routeNames.home, component: () => import('@/phomeages/HomePage.vue') },
+  {
+    path: '/new-layout',
+    name: 'new-layout',
+    component: () => import('@/pages/NewLayoutPage.vue'),
+  },
   ...buildContentRoutes(files),
 ];

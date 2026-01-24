@@ -3,6 +3,7 @@ import AppSidebar from '@/components/AppSidebar.vue';
 import AppSidebarItem from '@/components/AppSidebarItem.vue';
 import Page from '@/components/layout/Page.vue';
 import PageSection from '@/components/layout/PageSection.vue';
+import PageSectionCrittall from '@/components/layout/PageSectionCrittall.vue';
 import PageSectionThreeColumn from '@/components/layout/PageSectionThreeColumn.vue';
 import Tree from '@/components/ui/tree/Tree.vue';
 import type { TreeNode } from '@/components/ui/tree/types';
@@ -42,24 +43,30 @@ const treeNodes = computed<TreeNode[]>(() => {
 </script>
 
 <template>
-  <Page>
-    <PageSection center-x class="mt-20">
-      <Home />
-      <PageSectionThreeColumn>
-        <template #left>
-          <div class="mb-6">
+  <Page class="overflow-y-hidden">
+    <PageSection center-x class="grow">
+      <PageSectionCrittall>
+        <template #header>
+          <div class="mt-auto ml-auto mr-6 mb-6">
             <h1 class="text-4xl font-bold mb-0">Taylor North</h1>
             <p class="pl-2">Lead Software Engineer</p>
           </div>
-          <Tree :items="treeNodes" />
         </template>
-        <template #center>
-          <component :is="markdown" class="mb-20 mt-20"></component>
+        <template #navbar>
+          <div class="mt-4 ml-6 mr-6 w-full">
+            <Tree :items="treeNodes" />
+          </div>
         </template>
-        <template #right>
-          <!-- <Tree :items="treeNodes" /> -->
+        <template #footer>
+          <div class="h-full flex items-center justify-end mr-6 text-xs">
+            <p>&copy; 2026 Taylor North. All rights reserved.</p>
+          </div>
         </template>
-      </PageSectionThreeColumn>
+        <template #content-header> dawdawdwa </template>
+        <template #content>
+          <component :is="markdown" class="mb-20"></component>
+        </template>
+      </PageSectionCrittall>
     </PageSection>
   </Page>
 </template>
