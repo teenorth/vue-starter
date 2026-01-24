@@ -43,7 +43,7 @@ const treeNodes = computed<TreeNode[]>(() => {
 </script>
 
 <template>
-  <Page class="overflow-y-hidden">
+  <Page>
     <PageSection center-x class="grow">
       <PageSectionCrittall>
         <template #header>
@@ -58,14 +58,15 @@ const treeNodes = computed<TreeNode[]>(() => {
           </div>
         </template>
         <template #footer>
-          <div class="h-full flex items-center justify-end mr-6 text-xs">
+          <div class="flex items-center justify-end mr-6 text-xs h-8 md:h-full">
             <p>&copy; 2026 Taylor North. All rights reserved.</p>
           </div>
         </template>
-        <template #content-header> dawdawdwa </template>
+        <template #content-header> Content Header </template>
         <template #content>
-          <component :is="markdown" class="mb-20"></component>
+          <component :is="markdown" class="mb-12"></component>
         </template>
+        <template #sidebar> <div class="py-16">Sidebar</div> </template>
       </PageSectionCrittall>
     </PageSection>
   </Page>
