@@ -93,6 +93,7 @@ const { itemProps, isSelected, isExpanded } = useTreeItem({
         :item="child"
         :size="size"
         :variant="variant"
+        @select="(id) => emit('select', item.id)"
       />
     </ul>
   </li>
