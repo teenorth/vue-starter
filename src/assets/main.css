@@ -138,7 +138,7 @@
   }
 
   body {
-    @apply text-foreground font-sans;
+    @apply text-foreground font-sans bg-background;
   }
 
   .markdown-body h1 {
@@ -183,6 +183,28 @@
 
   .markdown-body :is(h1, h2, h3, h4, h5, h6):hover .header-anchor {
     @apply inline;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .p-safe {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 }
 
