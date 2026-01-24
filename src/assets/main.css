@@ -55,12 +55,14 @@
   --popover-foreground: oklch(0.141 0.005 285.823);
   --primary: oklch(0.21 0.006 285.885);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: #0d1b2a;
+  --secondary: #2f6f6a;
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: #2f6f6a;
+  --accent: #deded9;
   --accent-foreground: oklch(0.21 0.006 285.885);
+  --accent-secondary: #2f6f6a;
+  --accent-secondary-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
@@ -140,7 +142,7 @@
   }
 
   .markdown-body h1 {
-    @apply text-4xl font-sans font-bold tracking-tight mb-4 mt-6;
+    @apply text-4xl font-sans font-bold tracking-tight mb-4 mt-8;
   }
 
   .markdown-body h2 {
@@ -168,7 +170,7 @@
   }
 
   .markdown-body a {
-    @apply underline underline-offset-[0.1rem] decoration-2 text-accent;
+    @apply underline underline-offset-[0.1rem] decoration-2 text-secondary;
   }
 
   .markdown-body pre {

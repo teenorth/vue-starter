@@ -4,7 +4,6 @@ order: 1
 ---
 
 <script setup lang="ts">
-import { Button as ShadButton } from '@/components/ui/button';
 import Projects from '@/components/Projects.vue';
 import ProjectItem from '@/components/ProjectItem.vue';
 </script>

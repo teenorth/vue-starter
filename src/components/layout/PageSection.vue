@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   <section
     :class="
       cn(
-        'flex flex-col gap-4 p-4',
+        'flex flex-col gap-4 p-4 lg:px-8',
         {
           grow: hFill,
           'justify-center items-center': center,

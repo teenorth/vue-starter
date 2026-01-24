@@ -2,4 +2,4 @@
 title: Nested Example Index
 ---
 
-# {{title}}
+# Nested Example Index

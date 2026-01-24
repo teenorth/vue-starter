@@ -2,4 +2,4 @@
 title: Nested Example
 ---
 
-# {{title}}
+# Nested Example

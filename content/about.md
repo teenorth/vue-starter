@@ -2,7 +2,7 @@
 title: About
 ---
 
-# {{title}}
+# About
 
 This is my about page.
 

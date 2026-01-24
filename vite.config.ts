@@ -26,7 +26,7 @@ export default defineConfig({
         md.use(markdownItAnchor, {
           permalink: true,
           permalinkBefore: false,
-          permalinkSymbol: '↗',
+          permalinkSymbol: '#',
           callback: (...data: any[]) => {
             console.log('headers', data);
           },

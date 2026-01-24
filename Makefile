@@ -7,3 +7,7 @@ pretty:
 
 build:
 	pnpm build
+
+preview:
+	pnpm build
+	pnpm preview

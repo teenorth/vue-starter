@@ -1,5 +1,4 @@
 import type { RouteRecordRaw } from 'vue-router';
-import { routeNames } from './route-names';
 import type { MarkdownModule } from '@/types/markdown-module';
 
 const files = import.meta.glob<MarkdownModule>('../../content/**/*.{md,vue,json}', {
@@ -10,6 +9,7 @@ export interface MenuRoute {
   title: string;
   path: string;
   order?: number;
+  icon?: string;
   children: MenuRoutes;
 }
 
@@ -27,8 +27,8 @@ const normalizePath = (path: string) => {
 const buildMenuRoutes = (files: Record<string, MarkdownModule>) => {
   const menuRoutes: MenuRoutes = {};
 
-  Object.entries(files).forEach(([path, file]) => {
-    const parts = normalizePath(path).split('/').filter(Boolean);
+  Object.entries(files).forEach(([fullPath, file]) => {
+    const parts = normalizePath(fullPath).split('/').filter(Boolean);
 
     if (!parts.length) {
       menuRoutes['/'] = {
@@ -43,14 +43,21 @@ const buildMenuRoutes = (files: Record<string, MarkdownModule>) => {
     let current = menuRoutes;
 
     parts.forEach((part, i) => {
+      const path = '/' + parts.slice(0, i + 1).join('/');
+
       if (!current[part]) {
         current[part] = {
           title: file.frontmatter.title,
           order: file.frontmatter.order,
-          path: '/' + parts.slice(0, i + 1).join('/'),
+          path: path,
           children: {},
         };
       }
+
+      if (part === parts[parts.length - 1] && fullPath.endsWith('index.md')) {
+        current[part].title = file.frontmatter.title;
+      }
+
       current = current[part].children;
     });
   });
